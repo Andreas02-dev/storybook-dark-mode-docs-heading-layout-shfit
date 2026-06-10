@@ -1,0 +1,15 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Issue/Reproduction" />
+
+# This intentionally long heading should wrap onto a second visual line and when the theme dynamically switches, it will shift to the right.
+
+This page exists to reproduce a Storybook Docs heading layout shift when switching the docs theme dynamically through `@storybook-community/storybook-dark-mode`.
+
+The heading above is intentionally long. When the bug reproduces, only the first visual line of the heading shifts horizontally after toggling dark/light mode. The second visual line stays aligned where it was.
+
+## What to inspect
+
+Select the generated heading permalink anchor in DevTools. It should be the first child of the `h1` and have an `href` beginning with `#`.
+
+Before the theme switch, Storybook's heading-anchor rule normally applies `margin-left: -24px`. After the dynamic theme switch, the generic Docs link rule can win in the cascade and reset the margin to `0px`, causing the first line of the heading to shift.
